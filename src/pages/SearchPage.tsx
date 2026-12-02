@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Search, Clock, TrendingUp, X, Store, Loader2, MapPin, SlidersHorizontal, Star, Circle, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useBarbers, useShops } from '@/hooks/useData';
+import Footer from '@/components/Footer';
 import EmptyState from '@/components/EmptyState';
 import FilterPanel, { FilterValues } from '@/components/FilterPanel';
 import { useNavigate } from 'react-router-dom';
@@ -55,7 +56,7 @@ const SearchPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-2">
         <h1 className="text-2xl font-bold text-foreground mb-4">Search</h1>
 
@@ -204,6 +205,8 @@ const SearchPage = () => {
           </div>
         )}
       </div>
+
+      <Footer className="mt-auto" />
 
       <FilterPanel open={showFilters} onClose={() => setShowFilters(false)} onApply={handleApplyFilters} />
     </div>

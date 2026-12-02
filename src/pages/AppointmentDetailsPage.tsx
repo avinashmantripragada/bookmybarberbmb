@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Phone, Navigation, Calendar, Clock, CheckCircle2, Circle, X, MessageSquare, Share2, RotateCcw, Loader2, Check } from 'lucide-react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -142,7 +143,7 @@ const AppointmentDetailsPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-36">
+    <div className="min-h-screen bg-background flex flex-col pb-36">
       {/* Header */}
       <div className="flex items-center gap-3 px-5 pt-14 pb-4">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
@@ -331,6 +332,8 @@ const AppointmentDetailsPage = () => {
           </div>
         )}
       </AnimatePresence>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

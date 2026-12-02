@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import Footer from '@/components/Footer';
 
 const faqs = [
   { q: 'How do I book a haircut?', a: 'Browse barbers or shops from the Home or Search page, select your preferred barber, choose a service, pick a date and time slot, then confirm your booking.' },
@@ -17,7 +18,7 @@ const FAQsPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-6 flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
           <ArrowLeft size={18} className="text-foreground" />
@@ -39,6 +40,8 @@ const FAQsPage = () => {
           ))}
         </Accordion>
       </motion.div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

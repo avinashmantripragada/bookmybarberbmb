@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Star, Loader2 } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { useCreateReview } from '@/hooks/useData';
@@ -35,7 +36,7 @@ const ReviewPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="flex items-center gap-3 px-5 pt-14 pb-4">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
           <ArrowLeft size={20} className="text-foreground" />
@@ -68,6 +69,8 @@ const ReviewPage = () => {
           {createReview.isPending ? <><Loader2 size={20} className="animate-spin" /> Submitting...</> : 'Submit Review'}
         </button>
       </motion.div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

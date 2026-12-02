@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
+import Footer from '@/components/Footer';
 
 const VerifyPage = () => {
   const navigate = useNavigate();
@@ -63,6 +64,8 @@ const VerifyPage = () => {
           </p>
         </motion.div>
       </div>
+
+      <Footer />
     </div>
   );
 };

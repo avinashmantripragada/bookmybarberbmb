@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { ArrowLeft, ArrowRight, Camera, Plus, Trash2, Clock, User, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
@@ -249,6 +250,8 @@ const ShopOnboardingPage = () => {
           )}
         </AnimatePresence>
       </div>
+
+      <Footer className="mt-auto" />
 
       <div className="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background via-background to-transparent">
         <div className="max-w-lg mx-auto">

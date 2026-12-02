@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, CreditCard, Smartphone, Wallet, Plus, Trash2, History, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { toast } from 'sonner';
 
 interface PaymentMethod {
@@ -45,7 +46,7 @@ const PaymentMethodsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="flex items-center gap-3 px-5 pt-14 pb-4">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
           <ArrowLeft size={20} className="text-foreground" />
@@ -150,6 +151,8 @@ const PaymentMethodsPage = () => {
           </div>
         )}
       </AnimatePresence>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

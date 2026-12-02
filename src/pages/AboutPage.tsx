@@ -1,6 +1,7 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AppLogo from '@/components/AppLogo';
+import Footer from '@/components/Footer';
 
 const AboutPage = () => {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ const AboutPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="flex items-center gap-3 px-5 pt-14 pb-4">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
           <ArrowLeft size={20} className="text-foreground" />
@@ -46,6 +47,8 @@ const AboutPage = () => {
           ))}
         </div>
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

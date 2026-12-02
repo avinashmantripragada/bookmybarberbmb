@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Users, Store, Calendar, DollarSign, TrendingUp, BarChart3, Settings } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import AppLogo from '@/components/AppLogo';
+import Footer from '@/components/Footer';
 import NotificationBell from '@/components/NotificationBell';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -31,7 +32,7 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       {/* Header - No back button */}
       <div className="flex items-center justify-between px-5 pt-14 pb-4">
         <div className="flex items-center gap-3">
@@ -97,6 +98,8 @@ const AdminDashboard = () => {
           </div>
         </div>
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

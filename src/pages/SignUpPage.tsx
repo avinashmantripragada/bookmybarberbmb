@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, ChevronDown, Loader2 } from 'lucide-react';
 import AppLogo from '@/components/AppLogo';
+import Footer from '@/components/Footer';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -103,6 +104,8 @@ const SignUpPage = () => {
           <p className="text-center text-sm text-muted-foreground">Already have an account?{' '}<button onClick={() => navigate('/signin')} className="text-primary font-medium">Sign In</button></p>
         </motion.div>
       </div>
+
+      <Footer />
     </div>
   );
 };

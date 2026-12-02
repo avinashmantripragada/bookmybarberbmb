@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import AppLogo from '@/components/AppLogo';
+import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
 
 const WelcomePage = () => {
@@ -40,6 +41,8 @@ const WelcomePage = () => {
           Continue as Guest
         </button>
       </motion.div>
+
+      <Footer className="pt-8" />
     </div>
   );
 };

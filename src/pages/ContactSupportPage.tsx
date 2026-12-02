@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Send } from 'lucide-react';
 import { toast } from 'sonner';
+import Footer from '@/components/Footer';
 
 const ContactSupportPage = () => {
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ const ContactSupportPage = () => {
   const inputClass = 'w-full h-11 px-4 rounded-xl bg-secondary text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 placeholder:text-muted-foreground';
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-6 flex items-center gap-3">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
           <ArrowLeft size={18} className="text-foreground" />
@@ -68,6 +69,8 @@ const ContactSupportPage = () => {
           </form>
         )}
       </motion.div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

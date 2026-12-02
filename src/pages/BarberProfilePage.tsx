@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Star, MapPin, Phone, Clock, ChevronRight, Navigation, Circle, Loader2, Heart, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -36,7 +37,7 @@ const BarberProfilePage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-40">
+    <div className="min-h-screen bg-background flex flex-col pb-40">
       {/* Hero */}
       <div className="relative h-52 bg-secondary">
         <div className="absolute inset-0 gold-gradient opacity-20" />
@@ -198,6 +199,8 @@ const BarberProfilePage = () => {
           </motion.div>
         )}
       </div>
+
+      <Footer className="mt-auto" />
 
       {/* Bottom CTA */}
       <div className="fixed bottom-[4.5rem] left-0 right-0 p-4 px-5 bg-gradient-to-t from-background via-background/95 to-transparent z-40">

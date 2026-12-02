@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Check, Smartphone, CreditCard, Banknote, Wallet, CalendarPlus, Share2, Phone, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -123,12 +124,14 @@ const PaymentPage = () => {
           <button onClick={() => navigate('/appointments')} className="w-full h-14 gold-gradient rounded-2xl font-semibold text-primary-foreground text-lg">View My Appointments</button>
           <button onClick={() => navigate('/home')} className="w-full h-14 bg-secondary rounded-2xl font-semibold text-foreground text-lg">Back to Home</button>
         </motion.div>
+
+        <Footer className="pt-6" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <div className="flex items-center gap-3 px-5 pt-14 pb-4">
         <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center"><ArrowLeft size={20} className="text-foreground" /></button>
         <h1 className="text-xl font-bold text-foreground">Payment</h1>
@@ -170,6 +173,8 @@ const PaymentPage = () => {
           {processing ? <span className="flex items-center justify-center gap-2"><Loader2 size={20} className="animate-spin" /> Processing...</span> : `Pay ₹${state?.service?.price || 0}`}
         </button>
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

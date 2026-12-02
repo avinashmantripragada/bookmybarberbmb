@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { User, LogOut, ChevronRight, CreditCard, Camera, Loader2, ArrowRightLeft, Settings, Scissors, Store, Heart, Star, HelpCircle, Info, Eye, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
@@ -150,7 +151,7 @@ const ProfilePage = () => {
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><Loader2 size={32} className="animate-spin text-primary" /></div>;
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-2">
         <h1 className="text-2xl font-bold text-foreground">Profile</h1>
       </div>
@@ -316,6 +317,8 @@ const ProfilePage = () => {
           </motion.div>
         </div>
       )}
+
+      <Footer className="mt-auto" />
 
       {(activeProfile === 'shop_owner' || activeProfile === 'independent_barber') && <DashboardBottomNav />}
     </div>

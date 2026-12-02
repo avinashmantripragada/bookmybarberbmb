@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Bell, Store, ChevronRight, Loader2 } from 'lucide-react';
 import { useBarbers, useShops } from '@/hooks/useData';
+import Footer from '@/components/Footer';
 import AppLogo from '@/components/AppLogo';
 import NotificationBell from '@/components/NotificationBell';
 import EmptyState from '@/components/EmptyState';
@@ -34,7 +35,7 @@ const HomePage = () => {
   const isLoading = loadingBarbers || loadingShops;
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       {/* Header */}
       <div className="px-5 pt-12 pb-2">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -192,6 +193,8 @@ const HomePage = () => {
           )}
         </div>
       )}
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

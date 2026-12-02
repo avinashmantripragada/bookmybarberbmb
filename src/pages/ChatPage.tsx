@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Send } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import Footer from '@/components/Footer';
 
 interface Message {
   id: string;
@@ -70,6 +71,8 @@ const ChatPage = () => {
             </div>
           </motion.div>
         ))}
+
+        <Footer className="pt-6 pb-2" />
       </div>
 
       {/* Input */}

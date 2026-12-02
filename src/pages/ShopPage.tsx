@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Star, MapPin, Phone, Clock, ChevronRight, Navigation, Circle, Loader2, Heart, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -29,7 +30,7 @@ const ShopPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-background flex flex-col pb-32">
       {/* Hero */}
       <div className="relative h-52 bg-secondary overflow-hidden">
         {shop.photo && <img src={shop.photo} alt={shop.name} className="w-full h-full object-cover opacity-60" />}
@@ -176,6 +177,8 @@ const ShopPage = () => {
           </motion.div>
         )}
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

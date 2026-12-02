@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Loader2, Mail, Phone, CheckCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import Footer from '@/components/Footer';
 
 type ResetMethod = 'email' | 'phone' | null;
 
@@ -55,6 +56,8 @@ const ForgotPasswordPage = () => {
             </button>
           </motion.div>
         </div>
+
+        <Footer />
       </div>
     );
   }
@@ -122,6 +125,8 @@ const ForgotPasswordPage = () => {
           </motion.div>
         )}
       </div>
+
+      <Footer />
     </div>
   );
 };

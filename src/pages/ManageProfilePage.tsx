@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { ArrowLeft, User, Lock, Camera, Phone, Mail, Calendar, Scissors, Store, Clock, Image, ChevronRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
@@ -72,7 +73,7 @@ const ManageProfilePage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-4">
         <div className="flex items-center gap-3">
           <button onClick={() => section === 'menu' ? navigate(-1) : setSection('menu')}
@@ -211,6 +212,8 @@ const ManageProfilePage = () => {
           </motion.div>
         ) : null}
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

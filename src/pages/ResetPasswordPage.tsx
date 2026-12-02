@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Eye, EyeOff, Loader2, CheckCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
+import Footer from '@/components/Footer';
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();
@@ -60,6 +61,8 @@ const ResetPasswordPage = () => {
         <button onClick={() => navigate('/forgot-password')} className="mt-4 text-primary font-medium">
           Go to Forgot Password
         </button>
+
+        <Footer className="pt-6" />
       </div>
     );
   }
@@ -112,6 +115,8 @@ const ResetPasswordPage = () => {
           </>
         )}
       </div>
+
+      <Footer />
     </div>
   );
 };

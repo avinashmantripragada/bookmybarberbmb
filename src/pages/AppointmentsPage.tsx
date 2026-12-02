@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Check, X, Loader2, ChevronRight, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAppointments } from '@/hooks/useData';
 import EmptyState from '@/components/EmptyState';
@@ -43,7 +44,7 @@ const AppointmentsPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background flex flex-col pb-24">
       <div className="px-5 pt-14 pb-2">
         <h1 className="text-2xl font-bold text-foreground">My Appointments</h1>
       </div>
@@ -120,6 +121,8 @@ const AppointmentsPage = () => {
           />
         )}
       </div>
+
+      <Footer className="mt-auto" />
     </div>
   );
 };

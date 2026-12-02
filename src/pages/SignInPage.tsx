@@ -5,6 +5,7 @@ import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import AppLogo from '@/components/AppLogo';
+import Footer from '@/components/Footer';
 
 const SignInPage = () => {
   const navigate = useNavigate();
@@ -70,6 +71,8 @@ const SignInPage = () => {
           <p className="text-center text-sm text-muted-foreground">Don't have an account?{' '}<button onClick={() => navigate('/signup')} className="text-primary font-medium">Sign Up</button></p>
         </motion.div>
       </div>
+
+      <Footer />
     </div>
   );
 };
