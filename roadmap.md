@@ -7,4 +7,4 @@
 - [x] Dashboards: shop owner + barber (Home, Bookings, Shop/Services, Clients) and Admin — added once in DashboardLayout
 - [x] Verify everywhere in the browser (mobile 390x844 + desktop 1280x900), no overlap with bottom nav or sticky buttons
 - [x] Typecheck clean
-- [ ] Publish
+- [x] Publish
