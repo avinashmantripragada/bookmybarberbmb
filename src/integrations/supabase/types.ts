@@ -414,6 +414,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_reviewer_names: {
+        Args: { _user_ids: string[] }
+        Returns: {
+          name: string
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

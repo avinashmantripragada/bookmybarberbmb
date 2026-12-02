@@ -89,7 +89,7 @@ export function useBarber(id: string | undefined) {
       const customerIds = [...new Set((reviews || []).map(r => r.customer_id))];
       let profileMap: Record<string, string> = {};
       if (customerIds.length > 0) {
-        const { data: profiles } = await supabase.from('profiles').select('user_id, name').in('user_id', customerIds);
+        const { data: profiles } = await supabase.rpc('get_reviewer_names', { _user_ids: customerIds });
         profileMap = Object.fromEntries((profiles || []).map(p => [p.user_id, p.name]));
       }
 
@@ -163,7 +163,7 @@ export function useShop(id: string | undefined) {
         reviews = revData || [];
         const customerIds = [...new Set(reviews.map(r => r.customer_id))];
         if (customerIds.length > 0) {
-          const { data: profiles } = await supabase.from('profiles').select('user_id, name').in('user_id', customerIds);
+          const { data: profiles } = await supabase.rpc('get_reviewer_names', { _user_ids: customerIds });
           profileMap = Object.fromEntries((profiles || []).map(p => [p.user_id, p.name]));
         }
       }
